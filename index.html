@@ -248,6 +248,10 @@ button.chip:hover{transform:translateY(-1px);border-color:#DCCFB9}
 .msg.verify{border-color:#EDD3C9;background:linear-gradient(180deg,#FFFCFA,#FDF3EF)}
 .msg .sub{margin-top:9px;font-size:12.5px;color:#6A5949;background:#FAF4E9;border:1px dashed #E6D6BE;border-radius:10px;padding:8px 11px;line-height:1.55}
 .msg .sub b{color:#8A6134}
+.msg .pol{margin-top:10px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:#4E4136;line-height:1.58}
+.msg .pol li{padding-left:10px;border-left:3px solid #E4D6BF}
+.msg .pol li > b:first-child{display:block;color:#8A6134;font-size:11.5px;margin-bottom:2px}
+.msg .pol li em{font-style:normal;color:#6A5949}
 .msg.flash{box-shadow:0 0 0 2px rgba(185,136,76,.6), var(--shadow-sm)}
 .summary.flash{box-shadow:0 0 0 2px rgba(63,155,107,.55), var(--shadow-sm)}
 
@@ -542,11 +546,11 @@ button.chip:hover{transform:translateY(-1px);border-color:#DCCFB9}
       <div class="card mtg-head">
         <div class="mh-ico" aria-hidden="true">🏛️</div>
         <div style="min-width:0">
-          <h2 id="mtgTitle">개인사업자 여신 연체율 상승 원인 및 한도 조정안</h2>
+          <h2 id="mtgTitle">개인사업자 한도·필터링 정책 방향 (연체율·폐업률·BC카드 분석 반영)</h2>
           <div class="mtg-meta">
-            <span>안건 <b id="mtgCode">AN-2026-118</b></span>
+            <span>안건 <b id="mtgCode">AN-2026-125</b></span>
             <span>참석 <b>기획실 · 데이터분석실 · 검증팀 · PR팀</b></span>
-            <span>진행 <b id="mtgRound">3라운드 · 결론 도출</b></span>
+            <span>진행 <b id="mtgRound">4라운드 · 결론 도출</b></span>
           </div>
         </div>
         <div class="mtg-state">
@@ -614,9 +618,9 @@ button.chip:hover{transform:translateY(-1px);border-color:#DCCFB9}
           <div class="team-rows" id="teamRows"></div>
         </div>
         <div class="card pad">
-          <div class="sec-head"><h3>데이터 지표 요약</h3><span class="hint">2026.09 기준</span></div>
+          <div class="sec-head"><h3>데이터 지표 요약</h3><span class="hint">2026.09~11 공시 기준</span></div>
           <div class="metrics" id="metrics"></div>
-          <div class="note">※ 연구실 데모용 샘플 수치입니다. 실제 의사결정에는 원천 데이터 확인이 필요합니다.</div>
+          <div class="note">※ 연체율·폐업률·BC카드 지표는 공개 발표(금감원 2026.11.26 · 국세청·중기부 · BC카드 2026.11.23) 기준이고, 나머지 운영 수치는 데모용 샘플입니다. 실제 의사결정에는 원천 데이터 확인이 필요합니다.</div>
         </div>
       </div>
 
@@ -703,30 +707,30 @@ var K_MEMO='kody-lab.memos.v1', K_BOARD='kody-lab.board.v1', K_MOTION='kody-lab.
 /* ---------------- teams ---------------- */
 var TEAMS = {
   plan: {key:'plan', emoji:'🎯', name:'기획실', short:'기획', color:'var(--plan)', hex:'#4B76CF', soft:'var(--plan-soft)', x:48, y:22,
-    role:'문제 정의 · 핵심 본질 파악 · 목표 수립', status:'진행 중', tone:'busy', progress:72,
-    now:'개인사업자 연체율 안건의 본질을 3문장으로 다시 정의하고, 이번 분기 목표 KPI(연체율 −12bp)와 정렬을 맞추는 중이에요.',
-    checks:[{t:'시장 신호 12건 수집',d:true},{t:'안건 본질 3문장 정리',d:true},{t:'목표 KPI 확정',d:false},{t:'이해관계자 범위 확정',d:false}],
-    report:{time:'11/28 09:40', text:'본질은 ‘상환능력 악화’가 아니라 ‘매출 변동성과 한도 산정 방식의 불일치’로 정리했습니다. 금리 단일 원인 가설은 검증팀에 넘겼어요.'}},
+    role:'문제 정의 · 핵심 본질 파악 · 목표 수립', status:'진행 중', tone:'busy', progress:84,
+    now:'AN-2026-125로 국세청 말소 기준 필터가 평균 16.7개월 뒤행해 사후 차단이 불가능하다는 점을 문제로 잡았어요. 개인사업자 NPL 0.72%(12년래 최고)에 대응해 ‘폐업 5개월 전 조기경보 + 고위험군 한도 방어’를 목표로 정리 중입니다.',
+    checks:[{t:'통계 신호 4종 정리(금감원·국세청·중기부·BC카드)',d:true},{t:'안건 본질 3문장 정리',d:true},{t:'목표 KPI 확정(폐업 5개월 전 포착)',d:true},{t:'고위험군 범위 확정',d:false}],
+    report:{time:'11/28 09:40', text:'사후 필터링(국세청 말소)은 평균 16.7개월 늦습니다. 목표를 ‘폐업 5개월 전 조기경보 + 고위험군 한도 방어’로 좁혔고, 단일 원인 서술은 쓰지 않기로 했습니다.'}},
   room: {key:'room', emoji:'🏛️', name:'회의실', short:'회의실', color:'var(--room)', hex:'#A9793F', soft:'var(--room-soft)', x:18, y:48,
-    role:'모든 팀의 회의실 · 안건 종합 및 최종 의사결정', status:'결정 대기 1건', tone:'warn', progress:60,
-    now:'한도 조정안 3개를 비교표로 올려두고 대표님 결정을 기다리고 있어요. 오늘 안건은 ‘변동성 연동 한도’를 권고안으로 잡았습니다.',
-    checks:[{t:'안건 상정 (2건)',d:true},{t:'팀별 의견 취합',d:true},{t:'쟁점·대안 정리',d:true},{t:'대표 승인',d:false}],
-    report:{time:'11/27 17:20', text:'한도 조정 3안 비교표 확정 — 연체율 시나리오 3개별 기대손실을 같이 계산해 두었습니다.'}},
+    role:'모든 팀의 회의실 · 안건 종합 및 최종 의사결정', status:'결정 대기 1건', tone:'warn', progress:74,
+    now:'한도·필터링 3단 정책안(필터링 · 한도 · 우량차주 보존)을 비교표로 올리고 대표님 결정을 기다리고 있어요. 권고안은 ‘3단 조기경보·동적 한도’입니다.',
+    checks:[{t:'안건 상정 (AN-2026-125)',d:true},{t:'팀별 의견 취합',d:true},{t:'쟁점·대안 정리(지표 정의 3건)',d:true},{t:'대표 승인',d:false}],
+    report:{time:'11/28 17:40', text:'3단 정책안 확정 — 필터링(차단) · 한도(동결·감액) · 우량차주 보존. 액션 4건은 담당·기한까지 붙였습니다.'}},
   data: {key:'data', emoji:'📊', name:'데이터분석실', short:'분석', color:'var(--data)', hex:'#3F8D82', soft:'var(--data-soft)', x:37, y:64,
-    role:'필요 자료 파악 및 자료 요청 · 분석 방법과 통계 개념 정리', status:'분석 진행 중', tone:'busy', progress:88,
-    now:'개인사업자 대출 패널(2021.01–2026.09, 업종 22개)로 업종 고정효과 회귀와 연체 전이행렬을 돌리고 있어요. 2024.07 표본 단절은 더미로 처리했습니다.',
-    checks:[{t:'자료 요청 목록 작성',d:true},{t:'결측·이상치 점검',d:true},{t:'분석 방법 선택',d:true},{t:'통계 개념 정리',d:true},{t:'강건성 검정 3종',d:false}],
-    report:{time:'11/28 13:40', text:'금리 효과는 통제 후 +9bp로 축소, 매출 변동성이 +23bp로 가장 큰 설명력입니다. 업종 6개는 표본 30건 미만이라 별도 표기 예정.'}},
+    role:'필요 자료 파악 및 자료 요청 · 분석 방법과 통계 개념 정리', status:'분석 진행 중', tone:'busy', progress:92,
+    now:'금감원 NPL(개인사업자 0.72%) · 국세청 업종별 폐업률(9.06%) · BC카드 350만 가맹점 데이터를 붙여 이중차분과 생존분석을 돌렸어요. 매출 YoY+QoQ 동시 필터의 업종별 오탐률을 재산출 중입니다.',
+    checks:[{t:'자료 3종 확보 · 정합성 점검',d:true},{t:'결측·이상치 점검',d:true},{t:'이중차분 · 생존분석 설계',d:true},{t:'매출 YoY+QoQ 동시 필터 설계',d:true},{t:'업종별 오탐률 산출',d:false}],
+    report:{time:'11/28 15:10', text:'BC카드 비즈크레딧 격차는 5개월 전 26점 → 당월 112점으로 벌어집니다. QoQ 단독 필터는 계절성 오탐이 커서 YoY 55% 이하와 AND 조건으로 바꿨습니다.'}},
   verify: {key:'verify', emoji:'🔍', name:'검증팀', short:'검증', color:'var(--verify)', hex:'#B4574A', soft:'var(--verify-soft)', x:72, y:46,
-    role:'논점 오류 점검 · 분석 결과 검증 · 목표-분석 일치 여부 점검', status:'확인 필요 2건', tone:'warn', progress:64,
-    now:'‘연체율 상승 = 금리 인상 탓’ 단정은 교란변수 미통제로 반려했습니다. 재추정 결과는 재현 테스트를 통과했고, 목표-분석 정합성 확인만 남았어요.',
-    checks:[{t:'논점 오류 점검',d:true},{t:'표본 편향 점검',d:true},{t:'재현성 확인',d:true},{t:'목표-분석 정합성',d:false},{t:'최종 서명',d:false}],
-    report:{time:'11/28 15:30', text:'재현 테스트 통과(코드·데이터 버전 고정). 업종 6개는 표본 30건 미만이므로 각주 필수. 목표-분석 정합성은 충족해 서명했습니다.'}},
+    role:'논점 오류 점검 · 분석 결과 검증 · 목표-분석 일치 여부 점검', status:'확인 필요 1건', tone:'warn', progress:78,
+    now:'지표 정의 3건을 반려·수정했습니다 — 91.3%는 순수 폐업률이 아니라 휴업+3개월 무매출 포함치, 비즈크레딧에 이미 반영된 매출을 이중 감점, QoQ 단독 필터의 계절성 오탐. 수정본은 재현 테스트를 통과했고 오탐률 측정만 남았어요.',
+    checks:[{t:'논점 오류 3건 점검',d:true},{t:'표본 편향 점검',d:true},{t:'재현성 확인',d:true},{t:'오탐률 측정',d:false},{t:'최종 서명',d:false}],
+    report:{time:'11/28 16:20', text:'조건부 서명 — 91.3%는 ‘6개월 내 휴·폐업 또는 3개월 무매출’로 표기, 매출 급감 필터는 YoY 55% 이하 · QoQ 50% 급감 AND 조건일 때만 사용.'}},
   pr: {key:'pr', emoji:'📣', name:'PR팀', short:'PR', color:'var(--pr)', hex:'#D08427', soft:'var(--pr-soft)', x:76, y:78,
-    role:'문제 정의 · 분석 결과 프레젠테이션', status:'덱 보완 중', tone:'busy', progress:76,
-    now:'이사회 보고용 12장 덱 초안을 완성했고, 결론 선행 구조로 1~3장을 다듬는 중이에요. 리허설은 보고 전날 30분으로 잡아두었습니다.',
-    checks:[{t:'스토리라인 확정',d:true},{t:'핵심 도표 3개',d:true},{t:'경영진 요약 1장',d:false},{t:'리허설',d:false}],
-    report:{time:'11/28 16:10', text:'1장 결론 선행 구조로 재편했습니다. “연체율 상승의 74%는 매출 변동성으로 설명” → 한도 3안 비교 → 권고안 순서입니다.'}}
+    role:'문제 정의 · 분석 결과 프레젠테이션', status:'덱 보완 중', tone:'busy', progress:82,
+    now:'리스크위원회 보고용 11장 덱을 결론 선행으로 재편했어요. 3단 정책안(필터링·한도·우량차주 보존)과 예상 거절률·손실 감소를 한 장에 모으는 중입니다.',
+    checks:[{t:'스토리라인 확정',d:true},{t:'핵심 도표 3개',d:true},{t:'정책 3단안 1장 정리',d:true},{t:'경영진 요약 1장',d:false},{t:'리허설',d:false}],
+    report:{time:'11/28 17:30', text:'“말소 16.7개월 지연 → 5개월 전 경보 → 3단 정책” 순서로 재편했습니다. 대표님 결정 요청 지점 2개를 3번 슬라이드에 모았어요.'}}
 };
 var TEAM_ORDER = ['plan','data','verify','pr'];
 
@@ -858,6 +862,39 @@ $('#motionChip').addEventListener('click', function(){
 
 /* ---------------- meeting data ---------------- */
 var MEETINGS = {
+  p0: {
+    code:'AN-2026-125', title:'개인사업자 한도·필터링 정책 방향 (연체율·폐업률·BC카드 분석 반영)',
+    round:'4라운드 · 결론 도출', tone:'ok', pill:'결론 도출', rounds:4,
+    msgs:[
+      {t:'plan', time:'11/27 09:10', tag:'문제 정의',
+       text:'안건을 이렇게 정의했습니다. ① 국세청 사업자등록 말소 기준 필터는 폐업 결심 후 말소까지 평균 16.7개월이 걸려(음식업 지연 경험률 39.9%, 폐업자 평균 부채 8,531만 원) 사후 필터로는 손실을 막지 못합니다. ② 같은 기간 개인사업자 NPL은 0.72%로 전분기 0.67%에서 +5bp, 2024.09(0.48%) 대비 1.5배, 2014년 3분기 이후 12년 만에 최고입니다. ③ 은행권 대손충당금 적립률은 139.8%로 1년 전 164.8%보다 25%p 낮아져 완충 여력도 줄었습니다. 목표는 ‘폐업 5개월 전 고위험군 포착’과 ‘고위험군 한도 방어’ 두 가지로 좁혔습니다.',
+       sub:{who:'데이터분석실', text:'금감원 부실채권 현황 · 국세청 업종별 폐업률 · BC카드 가맹점 데이터를 한 표로 붙일 수 있는지 먼저 확인해 주세요. 모집단과 기준 시점이 다른 지표는 반드시 명시해 주고요.'}},
+      {t:'data', time:'11/27 14:20', tag:'자료 · 통계',
+       text:'필요 자료 3종을 확보해 정리했습니다. ① 금감원 2026.11.26 발표(2026.09말): 개인사업자 NPL 0.72%, 인터넷전문은행 NPL 0.61% · 충당금 적립률 259.9%. ② 국세청·중기부·중기중앙회: 개인사업자 폐업률 9.06%(법인 5.79%), 간이사업자 12.15%, 소상공인 6대 업종 11.08% — 소매 15.40%, 통신판매 18.3%, 음식 15.14%. ③ BC카드 350만 가맹점: 폐업·정상 가맹점 비즈크레딧 격차가 6개월 전 11점 → 5개월 전 26점 → 3개월 전 51점 → 당월 112점, 최하위 10등급의 6개월 내 휴·폐업 또는 3개월 무매출 비율 91.3%(1등급 1.0%), 폐업 전월 매출 55.3%(정상 98.0%), 직전 분기 대비 매출 50% 이상 급감 시 6개월 내 영업중단 위험 1.8배. 분석은 업종·지역 이중차분으로 필터 도입 효과를 추정하고, 생존분석(정상→휴·폐업까지의 생존시간)으로 5개월 전 경보 구간의 민감도·오탐률을 업종별로 산출합니다. 필터는 매출 YoY와 QoQ를 동시에 보는 구조로 설계했습니다.'},
+      {t:'verify', time:'11/27 16:05', tag:'논점 지적',
+       text:'핵심 논점 3건에서 오류를 찾았습니다. ① 91.3%를 ‘폐업률’로 쓰면 안 됩니다 — 순수 폐업률이 아니라 휴업과 3개월 무매출이 포함된 값이라 구조적으로 높게 나옵니다. 지표명과 해석을 그대로 두면 정책 강도가 과대 설정됩니다. ② 비즈크레딧 점수에는 매출이 이미 반영됩니다. 매출 급감과 점수 하락을 독립 변수로 각각 감점하면 같은 신호를 두 번 벌하는 이중 감점이 되어 정상 차주까지 과잉 거절됩니다. ③ 직전 분기 대비 50% 급감은 음식·소매처럼 계절성이 큰 업종에서 매년 반복되는 오탐을 만듭니다. QoQ 단독 조건은 반드시 전년 동월 대비 55% 이하 조건과 AND로 결합해야 합니다.',
+       sub:{who:'데이터분석실 · PR팀', text:'세 건 다 수정되기 전에는 정책안 숫자를 확정하지 말아 주세요. 특히 ②는 가중치 재배분 결과를 표로 주세요.'}},
+      {t:'data', time:'11/28 10:40', tag:'재산출 결과',
+       text:'지적 반영해 재산출했습니다. ②는 매출 변동성을 비즈크레딧의 대체·확인 변수로 두고, 점수 하락과 매출 급감이 동시에 나타날 때만 한 단계 강한 조치를 적용하도록 이중 감점을 제거했습니다(가중치 재배분표 별첨). ③을 YoY 55% 이하 AND QoQ 50% 급감으로 좁혔더니 계절성 업종 오탐률이 4.1%에서 1.3%로 떨어지고, 실제 폐업 5개월 전 포착률은 61%로 유지됐습니다. ①은 지표명을 ‘6개월 내 휴·폐업 또는 3개월 무매출 비율’로 바꿔 표기합니다.'},
+      {t:'verify', time:'11/28 13:20', tag:'검증 서명',
+       text:'재현 테스트 통과했습니다(코드·데이터 버전 고정 확인). 91.3% 표기 수정, YoY·QoQ AND 결합, 이중 감점 제거 모두 확인했습니다. 전분기 데이터(2026.06)로 돌려도 방향이 같아 서명합니다. 조건: 업종 표본 30건 미만은 임계값 대신 각주로 표기하고, 통신판매업(18.3%)은 표본이 얇아 별도 모니터링합니다.'},
+      {t:'pr', time:'11/28 16:30', tag:'정책안 · 발표자료',
+       text:'리스크위원회 보고용 11장 덱을 만들었습니다. 1장 결론 → 2장 근거 4개 → 3장 3단 정책안 → 12월 파일럿 계획 순서입니다. 정책안은 이렇게 정리했습니다.',
+       pol:[
+         {k:'필터링 (Cut-off)', t:'비즈크레딧 최하위 등급(10등급) + 3개월 연속 무매출·휴업 의심군은 신규·증액을 차단합니다. 소매(15.4%)·음식(15.1%)·간이(12.2%) 고위험군은 말소 전이라도 <b>전년 동월 대비 매출 55% 이하 · 직전 분기 대비 50% 급감을 동시에 충족</b>할 때 즉시 심사 보류합니다.'},
+         {k:'한도 (Limit)', t:'폐업 5개월 전 조기경보 구간(비즈크레딧 26점 이상 급락 또는 YoY 매출 70% 하회)에 들어서면 회전한도 증액을 동결하고, 감액·분할상환으로 유도합니다(Soft-landing).'},
+         {k:'우량차주 보존', t:'1~3등급이면서 YoY 매출 90% 이상을 유지하는 차주는 기존 한도를 그대로 두고 우대합니다.'}
+       ]}
+    ],
+    summary:{time:'11/28 17:40', code:'AN-2026-125',
+      decide:'3단 조기경보·동적 한도 정책 채택 — 12월 파일럿(소매·음식·간이) → 3개월 후 재평가',
+      actions:[
+        {who:'기획실', text:'이중 감점 방지 가중치 검증 결과를 목표 KPI에 반영', due:'D-3'},
+        {who:'데이터분석실', text:'계절성 보정 YoY+QoQ 규칙 SQL화 · 업종별 임계값 재산출', due:'D-5'},
+        {who:'검증팀', text:'91.3% 지표 정의 표준화 · 파일럿 오탐률 측정 설계', due:'D-7'},
+        {who:'PR팀', text:'리스크위원회 보고 덱 최종본 (12/1 09:00)', due:'D-2'}
+      ]}
+  },
   p1: {
     code:'AN-2026-118', title:'개인사업자 여신 연체율 상승 원인 및 한도 조정안',
     round:'3라운드 · 결론 도출', tone:'ok', pill:'결론 도출', rounds:3,
@@ -908,7 +945,7 @@ var MEETINGS = {
       ]}
   }
 };
-var currentView = 'p1';
+var currentView = 'p0';
 var customMeeting = null;
 
 function teamOf(k){ return TEAMS[k] || TEAMS.room; }
@@ -920,6 +957,11 @@ function msgHTML(m){
   h += '<div class="av" aria-hidden="true">'+t.emoji+'</div><div class="msg-body">';
   h += '<div class="msg-top"><b>'+t.name+'</b><span class="msg-tag">'+m.tag+'</span><time>'+m.time+'</time></div>';
   h += '<p>'+m.text+'</p>';
+  if(m.pol){
+    h += '<ul class="pol">';
+    m.pol.forEach(function(p){ h += '<li><b>'+p.k+'</b>'+p.t+'</li>'; });
+    h += '</ul>';
+  }
   if(m.sub){ h += '<div class="sub">↳ <b>'+m.sub.who+'</b> · '+m.sub.text+'</div>'; }
   h += '</div></div>';
   return h;
@@ -945,6 +987,7 @@ function renderTopics(){
   var bar = $('#topicBar');
   var h = '';
   h += '<span class="eyebrow" style="margin-right:2px">진행 안건</span>';
+  h += '<button class="topic-chip" data-meeting="p0" aria-pressed="'+(currentView==='p0'?'true':'false')+'"><span class="num">125</span><span>개인사업자 한도·필터링</span></button>';
   h += '<button class="topic-chip" data-meeting="p1" aria-pressed="'+(currentView==='p1'?'true':'false')+'"><span class="num">118</span><span>개인사업자 연체율 · 한도 조정안</span></button>';
   h += '<button class="topic-chip" data-meeting="p2" aria-pressed="'+(currentView==='p2'?'true':'false')+'"><span class="num">121</span><span>인터넷은행 법인금융 대응</span></button>';
   if(customMeeting){
@@ -1098,9 +1141,9 @@ var STEPS = [
   {n:4, name:'PR · 발표자료', team:'PR팀'}
 ];
 var DEFAULT_CARDS = [
-  {id:'c1', step:0, team:'plan', prio:'high', due:'D-1', title:'개인사업자 연체율 상승 — 본질 3문장 정의',
-   desc:'연체율 상승을 단일 원인으로 보지 않고, 매출 변동성·한도 산정 방식·업종 계절성으로 나눠 3문장으로 재정의합니다. 이 정의가 이후 분석 단위와 KPI를 결정합니다.',
-   checks:[{t:'시장 신호 12건 정리',d:true},{t:'본질 3문장 초안',d:true},{t:'목표 KPI(−12bp) 정렬',d:false}]},
+  {id:'c1', v:2, step:0, team:'plan', prio:'high', due:'D-1', title:'개인사업자 한도·필터링 — 본질 3문장 정의 (AN-2026-125)',
+   desc:'국세청 말소 기준 사후 필터가 평균 16.7개월 뒤행해 손실을 막지 못한다는 점, 개인사업자 NPL 0.72%(2014.3Q 이후 최고)와 대손충당금 적립률 139.8%(−25%p)를 문장별로 정리합니다. 목표는 폐업 5개월 전 조기경보 포착과 고위험군 한도 방어로 정리했습니다.',
+   checks:[{t:'통계 신호 4종 정리',d:true},{t:'본질 3문장 초안',d:true},{t:'목표 KPI 확정(5개월 전 포착)',d:true},{t:'고위험군 범위 확정',d:false}]},
   {id:'c2', step:0, team:'plan', prio:'mid', due:'D-3', title:'인터넷은행 법인금융 진출 — 경쟁 구도 정의',
    desc:'토스뱅크·인터넷은행 3사의 법인 대출 진입 속도와 가격 경쟁력을 정리하고, 우리가 방어할 세그먼트의 경계를 정의합니다.',
    checks:[{t:'경쟁사 공시 3사 정리',d:true},{t:'방어 세그먼트 후보 3개',d:false},{t:'목표 이탈률 설정',d:false}]},
@@ -1113,9 +1156,9 @@ var DEFAULT_CARDS = [
   {id:'c5', step:1, team:'data', prio:'mid', due:'D-4', title:'업종별 연체 전이행렬 추정',
    desc:'업종별 연체 상태 전이행렬을 추정해, 한도 조정이 연체 전이 확률을 얼마나 낮추는지 시뮬레이션할 수 있는 기반을 만듭니다.',
    checks:[{t:'전이행렬 정의',d:true},{t:'업종 22개 추정',d:false},{t:'강건성 검정 계획',d:false}]},
-  {id:'c6', step:2, team:'verify', prio:'high', due:'D-2', title:'교란변수 통제 재검토 — 금리 vs 매출 변동성',
-   desc:'‘금리 인상이 연체율 상승의 주원인’이라는 서술이 교란변수 통제 없이 단정된 부분을 반려하고, 업종 고정효과·계절성 통제 후 재추정을 요청합니다.',
-   checks:[{t:'논점 오류 2건 기록',d:true},{t:'재추정 결과 대조',d:true},{t:'서명 여부 결정',d:false}]},
+  {id:'c6', v:2, step:2, team:'verify', prio:'high', due:'D-2', title:'지표 정의 오류 3건 반려 — 91.3% · 이중 감점 · QoQ 계절성',
+   desc:'91.3%를 순수 폐업률로 쓰는 오류(휴업·3개월 무매출 포함치), 비즈크레딧에 이미 반영된 매출을 이중 감점하는 구조, QoQ 50% 단독 필터의 계절성 오탐을 반려했습니다. YoY 55% 이하 AND QoQ 조건과 가중치 재배분 결과를 확인합니다.',
+   checks:[{t:'논점 오류 3건 기록',d:true},{t:'재산출 결과 대조',d:true},{t:'91.3% 표기 수정 확인',d:true},{t:'오탐률·서명 결정',d:false}]},
   {id:'c7', step:2, team:'verify', prio:'mid', due:'D-4', title:'한도 조정 3안 기대손실 재현 테스트',
    desc:'기획실·분석실이 산출한 3안 기대손실(−12bp / −38bp / −51bp)을 동일 데이터·코드로 재현하고, 표본 30건 미만 업종 표기 조건을 확인합니다.',
    checks:[{t:'코드·데이터 버전 고정',d:true},{t:'3안 재현 결과 일치',d:true},{t:'각주 조건 확인',d:false}]},
@@ -1128,6 +1171,22 @@ var DEFAULT_CARDS = [
 ];
 var board = store.get(K_BOARD, null);
 if(!board || !Array.isArray(board) || !board.length){ board = JSON.parse(JSON.stringify(DEFAULT_CARDS)); }
+else {
+  /* 콘텐츠 갱신본(v) 반영 — 저장본의 카드 내용만 교체하고 사용자가 옮긴 단계는 유지 */
+  var boardUpdated = false;
+  DEFAULT_CARDS.forEach(function(d){
+    if(!d.v) return;
+    for(var i=0;i<board.length;i++){
+      if(board[i].id===d.id && board[i].v!==d.v){
+        var keepStep = board[i].step;
+        board[i] = JSON.parse(JSON.stringify(d));
+        board[i].step = keepStep;
+        boardUpdated = true;
+      }
+    }
+  });
+  if(boardUpdated) saveBoard();
+}
 function saveBoard(){ store.set(K_BOARD, board); }
 function prioLabel(p){ return p==='high'?'높음':p==='mid'?'보통':'낮음'; }
 function renderBoard(){
@@ -1247,9 +1306,9 @@ function renderStatus(){
   $('#teamRows').innerHTML = h;
 
   var M = [
-    {lb:'개인사업자 여신 연체율', vl:'1.42', un:'%', tag:'bad', tagx:'+0.18%p', ft:'전분기 1.24% → 3분기 연속 상승'},
+    {lb:'개인사업자 NPL 비율', vl:'0.72', un:'%', tag:'bad', tagx:'+5bp', ft:'2026.09말 · 2014.3Q 이후 최고'},
     {lb:'11월 신규 취급액', vl:'1조 2,480', un:'억', tag:'good', tagx:'+6.2%', ft:'전월 1조 1,752억'},
-    {lb:'한도 조정 기대효과', vl:'−38', un:'bp', tag:'good', tagx:'기대손실', ft:'변동성 연동 한도 시범 적용 기준'},
+    {lb:'BC카드 10등급 6개월 내 중단', vl:'91.3', un:'%', tag:'bad', tagx:'1등급 1.0%', ft:'휴·폐업 또는 3개월 무매출 포함'},
     {lb:'검증 통과율', vl:'91', un:'%', tag:'bad', tagx:'재작업 3건', ft:'최근 30일 · 33건 중 30건 통과'},
     {lb:'평균 검증 소요', vl:'1.8', un:'일', tag:'good', tagx:'−0.4일', ft:'지난달 2.2일 → 단축'},
     {lb:'데이터 요청 처리', vl:'100', un:'%', tag:'good', tagx:'6 / 6건', ft:'이번 주 요청 전건 회수 완료'}
@@ -1364,7 +1423,7 @@ buildPins();
 selectTeam('plan');
 applyMotion();
 renderTopics();
-renderMeeting('p1');
+renderMeeting('p0');
 renderBoard();
 renderStatus();
 renderMemos('');
