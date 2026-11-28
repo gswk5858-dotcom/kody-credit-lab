@@ -1288,11 +1288,11 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !$('#ba
 
 /* ---------------- status ---------------- */
 var ROWS = [
-  {k:'plan',   util:72, doneN:12, next:'22:50 목표 KPI 정렬'},
-  {k:'data',   util:88, doneN:15, next:'23:10 패널 재추정'},
-  {k:'verify', util:64, doneN:9,  next:'내일 09:00 논점 재점검'},
-  {k:'pr',     util:76, doneN:11, next:'내일 10:30 덱 보완'},
-  {k:'room',   util:58, doneN:6,  next:'대표 승인 대기 1건'}
+  {k:'plan',   doneN:12, next:'목표 KPI 확정(5개월 전 포착) 마무리'},
+  {k:'data',   doneN:15, next:'업종별 오탐률 재산출'},
+  {k:'verify', doneN:9,  next:'오탐률 측정 · 최종 서명'},
+  {k:'pr',     doneN:11, next:'리스크위원회 덱 보완'},
+  {k:'room',   doneN:6,  next:'대표 승인 대기 1건'}
 ];
 function renderStatus(){
   var h = '';
@@ -1300,8 +1300,8 @@ function renderStatus(){
     var t = TEAMS[r.k];
     h += '<div class="trow"><div class="av" style="--c-soft:'+t.soft+'">'+t.emoji+'</div>'
        + '<div class="mid"><div class="nm">'+t.name+'</div><div class="nx">다음 · '+r.next+'</div>'
-       + '<div class="bar"><i style="width:'+r.util+'%;background:linear-gradient(90deg,'+t.hex+'99,'+t.hex+')"></i></div></div>'
-       + '<div class="val">'+r.util+'%</div><div class="done">'+r.doneN+'건</div></div>';
+       + '<div class="bar"><i style="width:'+t.progress+'%;background:linear-gradient(90deg,'+t.hex+'99,'+t.hex+')"></i></div></div>'
+       + '<div class="val">'+t.progress+'%</div><div class="done">'+r.doneN+'건</div></div>';
   });
   $('#teamRows').innerHTML = h;
 
